@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英資班初選練習：語文性向（國小六年級）</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mu:#667;--ac:#3b6cf0;--ok:#1e9e5a;--no:#d6455d;--bd:#dde1ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1e222b;--tx:#e8eaf0;--mu:#9aa;--ac:#7c9cff;--ok:#43c383;--no:#ff7088;--bd:#333948}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+.info{display:flex;justify-content:space-between;color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:12px}
+.q{white-space:pre-line;font-size:17px;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,transparent)}
+.ex{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.nav{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.nav button,.big{border:0;background:var(--ac);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+.nav button:disabled{opacity:.35}
+.sum{text-align:center}.sum b{font-size:40px;color:var(--ac)}
+</style></head><body><main>
+<h1>🔤 英資班初選・語文性向練習</h1>
+<div class="tabs" id="tabs"></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="info"><span id="pos"></span><span id="tm"></span><span id="sc"></span></div>
+<div id="box"></div>
+</main>
+<script>
+var Q=[
+["a","【外星語 Zibo】\nKiro sena. = 貓吃。\nBamu luta kiro. = 狗看貓。\n\n若 Kiro luta bamu. 是「貓看狗」，則「狗吃貓」怎麼說？",["Kiro sena bamu","Bamu sena kiro","Sena bamu kiro","Bamu kiro sena"],1,"句型是「主詞＋動詞＋受詞」，狗(Bamu)吃(sena)貓(kiro)。"],
+["a","【外星語 Zibo】\nKiro sena. = 一隻貓吃。\nKiroz sena. = 很多貓吃。\nBamuz luta kiro. = 很多狗看一隻貓。\n\n請問「很多貓看一隻狗」怎麼說？",["Kiroz luta bamu","Kiro luta bamuz","Kiroz lutaz bamu","Bamu luta kiroz"],0,"名詞加 -z 表示很多；貓很多(Kiroz)，狗只有一隻(bamu)。"],
+["a","【外星語 Zibo】\nKiro fi sena. = 大貓吃。\nKiro luta bamu fi. = 貓看大狗。\n\n請問「大貓看狗」怎麼說？",["Fi kiro luta bamu","Kiro fi luta bamu","Kiro luta fi bamu","Kiro luta bamu fi"],1,"形容詞(fi＝大)放在名詞後面，大貓是 Kiro fi。"],
+["a","【外星語 Zibo】\nKiro sena. = 貓吃。\nKiro senaka. = 貓吃了。\nBamu luta kiro. = 狗看貓。\n\n請問「狗看了貓」怎麼說？",["Bamuka luta kiro","Bamu lutaka kiro","Bamu luta kiroka","Lutaka bamu kiro"],1,"過去式是在動詞後加 -ka，所以 luta 變成 lutaka。"],
+["a","【外星語 Zibo】\nBamu sena. = 狗吃。\nBamuz sena. = 很多狗吃。\nKiro senaka. = 貓吃了。\n\n請問 Bamuz senaka. 是什麼意思？",["狗吃了","很多狗吃了","很多狗吃","貓吃了很多"],1,"-z 表示很多，-ka 表示過去，兩個合在一起。"],
+["b","hot : cold = tall : ?",["big","high","short","long"],2,"hot 和 cold 是反義詞；tall 的反義詞是 short。"],
+["b","bird : nest = bee : ?",["honey","hive","flower","sting"],1,"鳥住在 nest，蜜蜂住在 hive（蜂巢）。"],
+["b","teacher : school = doctor : ?",["medicine","patient","hospital","nurse"],2,"老師工作的地方是學校，醫生工作的地方是醫院。"],
+["b","pen : write = knife : ?",["sharp","cut","kitchen","fork"],1,"pen 的功能是 write，knife 的功能是 cut。"],
+["b","puppy : dog = kitten : ?",["milk","mouse","cat","tiger"],2,"puppy 是小狗，kitten 是小貓。"],
+["b","快樂：悲傷＝勇敢：＿＿",["堅強","膽小","聰明","友善"],1,"兩組都是反義詞，勇敢的反義詞是膽小。"],
+["b","glove : hand = sock : ?",["shoe","leg","foot","hat"],2,"手套戴在手上，襪子穿在腳上。"],
+["b","angry : furious = happy : ?",["sad","calm","thrilled","tired"],2,"furious 是非常 angry；thrilled 是非常 happy（程度更強）。"],
+["b","seed : tree = egg : ?",["shell","nest","breakfast","chicken"],3,"種子長大變成樹，蛋孵出來變成雞。"],
+["c","Mia put on her blorp because it was snowing outside. It kept her head warm.\n\nblorp 最可能是什麼？",["a hat","a fan","a pen","a cup"],0,"下雪、讓頭保暖，所以 blorp 是帽子。"],
+["c","The soup was so zimmy that Leo drank three glasses of water. His tongue was burning.\n\nzimmy 最可能的意思是？",["very sweet","very cold","very spicy","very old"],2,"舌頭灼熱、需要喝水，所以是非常辣。"],
+["c","After running for an hour, Anna felt completely flonk. She fell onto the sofa and closed her eyes.\n\nflonk 最可能的意思是？",["excited","hungry","angry","exhausted"],3,"跑了一小時、倒在沙發上閉眼，表示筋疲力盡。"],
+["c","The library is usually quiet, but today the children were making a lot of grundle. The librarian asked them to stop.\n\ngrundle 最可能是什麼？",["books","noise","food","pictures"],1,"圖書館通常很安靜，館員要他們停止，所以 grundle 是噪音。"],
+["c","Ben didn't want to tell the truth, so he began to wibble. He said, \"Well... um... I think... maybe...\" and looked at the floor.\n\nwibble 最可能的意思是？",["sing","jump","hesitate","shout"],2,"說話吞吞吐吐、看著地板，表示猶豫不決。"],
+["d","哪一句和其他三句的主題不連貫？",["Pandas live in the mountains of China.","They eat bamboo almost all day.","My brother likes to play basketball.","Baby pandas are very small when they are born."],2,"其他三句都在談熊貓，只有 C 談弟弟打籃球。"],
+["d","把句子排成通順的順序：\n1. Then she poured hot water into the cup.\n2. First, Amy put a tea bag in a cup.\n3. After three minutes, she took the tea bag out.\n4. Finally, she enjoyed her tea.",["2-1-3-4","1-2-3-4","2-3-1-4","4-2-1-3"],0,"依 First、Then、After、Finally 的順序排列。"],
+["d","It was raining hard. ____, we stayed at home and played board games.",["However","So","But","Because"],1,"下大雨是原因，待在家是結果，所以用 So。"],
+["d","他雖然很累，＿＿還是堅持跑完全程。",["所以","因為","但是","如果"],2,"「雖然……但是……」表示轉折。"],
+["d","Tom studied hard every day. ____ He got a perfect score on the test.",["He was very sad.","His hard work paid off.","He forgot his lunch.","The weather was hot."],1,"努力讀書、考滿分，所以這句填「努力有了回報」最通順。"],
+["a","【進階・外星語 Tolu】\nKiro sena. = 貓吃。\nKiro ne sena. = 貓不吃。\nBamu luta kiro. = 狗看貓。\n\n請問「狗不看貓」怎麼說？",["Ne bamu luta kiro","Bamu ne luta kiro","Bamu luta ne kiro","Bamu luta kiro ne"],1,"否定詞 ne 放在動詞前面。"],
+["a","【進階・外星語 Tolu】\nBamu sena. = 狗吃。\nBamu senai? = 狗吃嗎？\nKiro luta bamu. = 貓看狗。\n\n請問「貓看狗嗎？」怎麼說？",["Kiroi luta bamu?","Kiro lutai bamu?","Kiro luta bamui?","Lutai kiro bamu?"],1,"疑問是在動詞後加 -i。"],
+["a","【進階・外星語 Mala】\nMala toku piro. = 男孩喝水。\nSena toku lami. = 女孩喝牛奶。\nMala nuka lami. = 男孩買牛奶。\n\n請問「女孩買水」怎麼說？",["Sena nuka piro.","Piro nuka sena.","Sena toku piro.","Mala nuka sena."],0,"Mala＝男孩、Sena＝女孩、toku＝喝、nuka＝買、piro＝水、lami＝牛奶，句型是主詞＋動詞＋受詞。"],
+["a","【進階・外星語 Rane（動詞在前）】\nSiko nu pa. = 我吃蘋果。\nSiko ta pa. = 你吃蘋果。\nLura ta fe. = 你看魚。\n\n請問「我看魚」怎麼說？",["Nu lura fe.","Lura nu fe.","Lura fe nu.","Siko nu fe."],1,"這個語言的順序是「動詞＋主詞＋受詞」；lura＝看、nu＝我、fe＝魚。"],
+["a","【進階・外星語 Rane（動詞在前）】\nSiko nu pa. = 我吃蘋果。\nSiko ta pa. = 你吃蘋果。\nLura ta fe. = 你看魚。\n\n請問 Lura ta pa. 是什麼意思？",["你看蘋果","你吃魚","我看蘋果","蘋果看你"],0,"Lura＝看、ta＝你、pa＝蘋果。"],
+["b","big : huge = small : ?",["tiny","thin","short","weak"],0,"huge 是非常 big，tiny 是非常 small，程度更強。"],
+["b","音樂：聽覺＝繪畫：＿＿",["顏色","畫筆","視覺","美術館"],2,"音樂靠聽覺欣賞，繪畫靠視覺欣賞。"],
+["b","蝌蚪：青蛙＝毛毛蟲：＿＿",["蝴蝶","樹葉","蜘蛛","蚯蚓"],0,"蝌蚪長大變青蛙，毛毛蟲長大變蝴蝶。"],
+["b","careful : carefully = quick : ?",["quicker","quickest","quicken","quickly"],3,"形容詞變副詞：careful→carefully，quick→quickly。"],
+["b","謙虛：驕傲＝節儉：＿＿",["小氣","浪費","富有","勤勞"],1,"謙虛和驕傲是反義詞，節儉的反義詞是浪費。"],
+["b","thermometer : temperature = ruler : ?",["wood","desk","draw","length"],3,"溫度計測量溫度，尺測量長度。"],
+["c","Sara is usually cheerful, but today she looked glum. She didn't talk to anyone and stared out of the window with a long face.\n\nglum 最可能的意思是？",["sad and quiet","very busy","extremely loud","full of energy"],0,"平常很開朗，今天不說話、愁眉苦臉，所以是悶悶不樂。"],
+["c","The mountain path was so treacherous that the guide told everyone to walk slowly. One wrong step could send them sliding down the cliff.\n\ntreacherous 最可能的意思是？",["beautiful","dangerous","short","familiar"],1,"走錯一步就會滑下懸崖，所以路很危險。"],
+["c","Nobody believed Jack's story because he often told fibbles. Last week he said he had a pet dinosaur.\n\nfibbles 最可能是什麼？",["gifts","songs","lies","questions"],2,"沒人相信他，又說養了寵物恐龍，所以是謊話。"],
+["c","The glarp flew over the lake and caught a fish with its beak.\n\nglarp 最可能是什麼？",["a boat","a bird","a tree","a stone"],1,"會飛、有嘴喙、會抓魚，所以是鳥。"],
+["d","把句子排成通順的順序：\n①因此我們每天午休都到操場練習。\n②下個月學校要舉辦運動會。\n③我們班打算參加大隊接力。\n④希望能拿到好成績。",["②③①④","③②①④","②①③④","①②③④"],0,"先說運動會，再說班上要參加，接著是因此練習，最後是願望。"],
+["d","Lucy wanted to bake a cake for her mother. ____ She mixed the flour, eggs and sugar in a bowl. Then she poured it into a pan and put the pan in the oven.\n\n空格最適合填哪一句？",["She got all the things she needed from the kitchen.","Her brother likes soccer.","She decided to go swimming instead.","The cake was already finished."],0,"後面是做蛋糕的步驟，空格應先交代準備材料。"],
+["d","夏天到了，天氣變得很熱。\n下列哪一句和這段話的主題不連貫？",["許多人喜歡到海邊游泳。","冰淇淋店的生意特別好。","我的書包裡有一本故事書。","孩子們都盼望著暑假。"],2,"其他三句都和夏天有關，只有書包裡的故事書離題。"],
+["d","____ Mike was very tired, he kept studying until midnight.",["Because","Although","If","So"],1,"很累卻繼續讀書，是轉折關係，用 Although。"],
+["d","Everyone in the room stood up and clapped when Lily finished her song. Some even shouted, \"Again!\"\n\n從這段話可以推論什麼？",["The audience enjoyed the song.","Lily forgot the words.","The room was empty.","The song was too long."],0,"大家站起來鼓掌、喊再來一次，表示很喜歡。"]
+];
+var U=[["all","全部"],["a","人造語推理"],["b","詞語類推"],["c","猜字義"],["d","語篇邏輯"]];
+var O={a:0,b:1,c:2,d:3};Q.sort(function(x,y){return O[x[0]]-O[y[0]]});
+var cur="all",i=0,ans={},L="ABCD",t0=Date.now(),endT=null;function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+var $=function(x){return document.getElementById(x)};
+function list(){var r=[];Q.forEach(function(q,k){if(cur=="all"||q[0]==cur)r.push(k)});return r}
+function tabs(){$("tabs").innerHTML="";U.forEach(function(u){var b=document.createElement("button");b.textContent=u[1];b.className=u[0]==cur?"on":"";b.onclick=function(){cur=u[0];i=0;t0=Date.now();endT=null;render()};$("tabs").appendChild(b)})}
+function render(){
+tabs();var ks=list(),done=0,ok=0;
+ks.forEach(function(k){if(k in ans){done++;if(ans[k]==Q[k][3])ok++}});
+$("pb").style.width=done/ks.length*100+"%";
+$("sc").textContent="得分 "+ok+" / 已答 "+done;
+var box=$("box");
+if(i>=ks.length){
+endT=endT||Date.now();
+box.innerHTML='<div class="card sum"><p>本單元完成！用時 '+fmt(endT-t0)+'，平均每題 '+Math.round((endT-t0)/1000/ks.length)+' 秒</p><b>'+ok+' / '+ks.length+'</b><p>'+(done<ks.length?"還有 "+(ks.length-done)+" 題沒作答":"答對率 "+Math.round(ok/ks.length*100)+"%")+'</p><button class="big" id="rs">重新練習</button></div>';
+$("pos").textContent="結果";
+$("rs").onclick=function(){ks.forEach(function(k){delete ans[k]});i=0;t0=Date.now();endT=null;render()};
+return}
+var k=ks[i],q=Q[k],a=ans[k];
+$("pos").textContent="第 "+(i+1)+" / "+ks.length+" 題";
+var h='<div class="card"><p class="q"></p>';
+q[2].forEach(function(o,j){var c="opt";if(a!==undefined){if(j==q[3])c+=" ok";else if(j==a)c+=" no"}h+='<button class="'+c+'" data-j="'+j+'"'+(a!==undefined?" disabled":"")+'>('+L[j]+') </button>'});
+if(a!==undefined)h+='<div class="ex">'+(a==q[3]?"✅ 答對了！":"❌ 正確答案是 ("+L[q[3]]+")")+'<br><span id="exp"></span></div>';
+h+='</div><div class="nav"><button id="pv"'+(i==0?" disabled":"")+'>上一題</button><button id="nx">'+(i==ks.length-1?"看結果":"下一題")+'</button></div>';
+box.innerHTML=h;
+box.querySelector(".q").textContent=q[1];
+box.querySelectorAll(".opt").forEach(function(b){var j=+b.dataset.j;b.appendChild(document.createTextNode(q[2][j]));b.onclick=function(){ans[k]=j;render()}});
+if(a!==undefined)$("exp").textContent=q[4];
+$("pv").onclick=function(){i--;render()};$("nx").onclick=function(){i++;render()};
+}
+render();
+setInterval(function(){if(!endT)$("tm").textContent="⏱ "+fmt(Date.now()-t0)},1000);
+</script></body></html>
